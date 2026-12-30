@@ -1,0 +1,10 @@
+# Privado: se queda solo en el ordenador. Al repositorio público va datos-cifrados.js
+.clave
+/datos/
+/investigacion/
+/notas/
+/fotos/*
+!/fotos/pueblos/
+/documentos/*
+.DS_Store
+/_copias/
