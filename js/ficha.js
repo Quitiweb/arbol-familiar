@@ -30,7 +30,7 @@ const Ficha = {
   /* Agrupa los datos que comparten estado y fuente para decirlos una sola vez */
   estados(p) {
     const e = p.estados || {}, fu = p.fuentes || {}, base = p.estado || 'familia', grupos = new Map();
-    const datos = [['parentesco', 'Parentesco', 1], ['padres', 'Padres', e.padres], ['nac', 'Nacimiento', p.nac], ['origen', 'Origen', p.origen], ['mue', 'Muerte', p.mue], ['oficio', 'Oficio', p.oficio], ['residencia', 'Residencia', p.residencia], ['historia', 'Historia', p.historia]].filter(d => d[2]);
+    const datos = [['parentesco', 'Parentesco', 1], ['padres', 'Padres', e.padres], ['segundo', 'Segundo apellido', e.segundo], ['nac', 'Nacimiento', p.nac], ['origen', 'Origen', p.origen], ['mue', 'Muerte', p.mue], ['oficio', 'Oficio', p.oficio], ['residencia', 'Residencia', p.residencia], ['historia', 'Historia', p.historia]].filter(d => d[2]);
     for (const [k, t] of datos) { const c = `${e[k] || base}|${fu[k] || p.fuente || D.config.fuentePorDefecto}`; grupos.set(c, [...(grupos.get(c) || []), t]); }
     const fuentes = new Set([...grupos.keys()].map(c => c.split('|')[1])), una = fuentes.size === 1;
     const l = [...grupos].map(([c, ts]) => { const [es, fte] = c.split('|'); const n = lista(ts.map((t, i) => i ? t.toLowerCase() : t)); return `${grupos.size === 1 ? 'Todo' : n}: ${ESTADOS[es]}.${una ? '' : ` Fuente: ${esc(fte)}.`}`; });
