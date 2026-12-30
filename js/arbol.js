@@ -64,7 +64,9 @@ function clasico(anchoVisible) {
   const W = Math.max(anchoVisible, raiz.ancho + 2 * margen);
   coloca(raiz, margen, W - margen);
   let maxG = 0; cadaNodo(raiz, n => { maxG = Math.max(maxG, n.g); });
-  const Y = []; let y = 62;
+  // Si un «?» cae donde va el rótulo de la fila, el rótulo sube por encima
+  const sube = []; cadaNodo(raiz, n => [[n.a, n.x - n.m / 2], [n.b, n.x + n.m / 2]].forEach(([p, cx], i) => { if (p && !n.sup[i] && Math.abs(cx - raiz.x) < mide(nombreGen(n.g), 14, 600) / 2 + 36) sube[n.g] = true; }));
+  const Y = []; let y = sube[maxG] ? 94 : 62;
   for (let g = maxG; g >= -1; g--) { Y[g + 1] = y; y += ALTO(g) + ENTRE; }
   const yDe = g => Y[g + 1], H = yDe(-1) + ALTO(-1) + 48;
   let lineas = '', cajas = '', sellos = '', faltas = '', filas = '';
@@ -91,7 +93,7 @@ function clasico(anchoVisible) {
     rs.forEach((r, k) => { const o = (k - (rs.length - 1) / 2) * 4.5; lineas += `<path class="linea haz" pathLength="1" data-rama="${r}" data-hijo="${id}" d="${curva(desde + o, yDe(0) + ALTO(0), cx + o, yDe(-1))}"/>`; });
     cajas += caja(p, x, yDe(-1), wh, ALTO(-1), -1);
   });
-  for (let g = 0; g <= maxG; g++) filas += pildora(nombreGen(g), raiz.x, yDe(g) - 37);
+  for (let g = 0; g <= maxG; g++) filas += pildora(nombreGen(g), raiz.x, yDe(g) - (sube[g] ? 72 : 37));
   filas += pildora('Mis hermanos y yo', raiz.x, yDe(-1) + ALTO(-1) + 26);
   return { html: `<svg class="animar" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" data-xyo="${xYo}">${lineas}${cajas}${sellos}${faltas}${filas}</svg>`, W };
 }
